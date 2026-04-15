@@ -1,0 +1,61 @@
+// Version: 1.0.0
+type ChatMessage__571666453 =
+  {
+    content : Text;
+    id : Text;
+    senderId : Text;
+    senderName : Text;
+    timestamp : Int
+  };
+type ManualEntryLog__188887694 =
+  {
+    diff : Nat;
+    entryType : Text;
+    memberId : MemberId__107850971;
+    newCount : Nat;
+    oldCount : Nat;
+    timestamp : Timestamp__737900445
+  };
+type MemberId__107850971 = MemberId__2990653;
+type MemberId__2990653 = Text;
+type MemberSettings__529492024 = {autoSpeed : Float; hapticEnabled : Bool};
+type MemberState__594429333 =
+  {
+    var backgroundImage : ?Blob;
+    id : MemberId__107850971;
+    var japaCount : Nat;
+    var lastResetMonth : Int;
+    var lastResetWeek : Int;
+    var lastUpdated : Timestamp__737900445;
+    var monthlyCount : Nat;
+    var nameEnglish : Text;
+    var nameHindi : Text;
+    role : Text;
+    var settings : MemberSettings__529492024;
+    var weeklyCount : Nat
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Timestamp__301639476 = Int;
+type Timestamp__737900445 = Timestamp__301639476;
+actor {
+  stable auditLog :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ManualEntryLog__188887694]];
+      var elementIndex : Nat__490723111
+    };
+  stable chatMessages :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ChatMessage__571666453]];
+      var elementIndex : Nat__490723111
+    };
+  stable globals : {var logoImage : ?Blob};
+  stable members :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?MemberState__594429333]];
+      var elementIndex : Nat__490723111
+    }
+};

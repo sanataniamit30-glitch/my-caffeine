@@ -1,0 +1,55 @@
+type Timestamp = int;
+type MemberSettings = 
+ record {
+   autoSpeed: float64;
+   hapticEnabled: bool;
+ };
+type MemberInfo = 
+ record {
+   allTimeCount: nat;
+   id: MemberId;
+   lastUpdated: Timestamp;
+   monthlyCount: nat;
+   monthlyRank: nat;
+   nameEnglish: text;
+   nameHindi: text;
+   rank: nat;
+   role: text;
+   settings: MemberSettings;
+   weeklyCount: nat;
+   weeklyRank: nat;
+ };
+type MemberId = text;
+type ManualEntryLog = 
+ record {
+   diff: nat;
+   entryType: text;
+   memberId: MemberId;
+   newCount: nat;
+   oldCount: nat;
+   timestamp: Timestamp;
+ };
+type ChatMessage = 
+ record {
+   content: text;
+   id: text;
+   senderId: text;
+   senderName: text;
+   timestamp: int;
+ };
+service : {
+  getAllMembers: () -> (vec MemberInfo) query;
+  getAllMembersWithStats: () -> (vec MemberInfo) query;
+  getAppLogo: () -> (opt blob) query;
+  getChatMessages: () -> (vec ChatMessage) query;
+  getManualEntries: () -> (vec ManualEntryLog) query;
+  getMemberBackground: (memberId: MemberId) -> (opt blob) query;
+  incrementJapa: (memberId: MemberId, amount: nat) -> ();
+  sendChatMessage: (senderId: text, senderName: text, content: text) -> ();
+  setAppLogo: (image: opt blob) -> ();
+  setJapa: (memberId: MemberId, newCount: nat) -> ();
+  setMemberBackground: (memberId: MemberId, image: opt blob) -> ();
+  setMemberName: (memberId: MemberId, nameHindi: text, nameEnglish: text) ->
+   (bool);
+  updateMemberSettings: (memberId: MemberId, settings: MemberSettings) -> ();
+}

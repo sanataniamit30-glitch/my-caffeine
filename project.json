@@ -1,0 +1,25 @@
+{
+  "overview": "श्री राधा जाप — a spiritual chanting counter app for a team of 5 devotees. Features voice-activated counting (say 'राधा' hands-free), manual entry with admin tracking, multi-level leaderboard (weekly/monthly/all-time), and an admin dashboard for monitoring the team's progress.",
+  "features": [
+    "Voice-activated counter using Web Speech API (say 'राधा' to increment)",
+    "Manual entry tracking with difference visibility in admin panel",
+    "Multi-level leaderboard: Weekly, Monthly, All-Time tabs",
+    "Admin-only dashboard to monitor all 5 team members' progress and manual entries",
+    "Tap and auto-mode counter with bell sound and haptics",
+    "Real-time leaderboard with 5s refresh",
+    "Hindi/Devanagari interface with saffron-golden color scheme",
+    "Custom profile photo and background upload via object-storage"
+  ],
+  "category": "productivity",
+  "tags": [
+    "spiritual",
+    "hindi",
+    "counter",
+    "leaderboard",
+    "team",
+    "voice",
+    "japa",
+    "admin-dashboard"
+  ],
+  "last_updated": "2026-04-15T02:49:25.489Z"
+}
